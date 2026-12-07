@@ -1,0 +1,21 @@
+{
+  "summary": "Iteration 3 targeted retest: self-hosted video playback fix (iteration_2 CRITICAL) + quick regressions. All passed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_results": {
+    "video_playback_fix": "PASS — /api/videos returns 7 videos; all have non-empty video_url + thumbnail. /videos/{slug} renders real HTML5 <video data-testid='video-player' controls poster=...><source src=...mp4 type=video/mp4></video> with bbox 832x468 (non-zero). Verified for 2 slugs: marketing-digital-i-universidad-de-lima-i-ronalddelacruz and facebook-ads-nuevas-tendencias-en-comunicacin-i-ronalddelacruz. Both source URLs returned HTTP 200 with content-type video/mp4 (1125028 and 958497 bytes).",
+    "videos_regression": "PASS — 7 videos, 7 distinct categories (Analítica Web, Email Marketing, GOOGLE ANALYTICS, Inteligencia Artificial, Publicidad Digital, SEO, Social Media Analytics).",
+    "tools_regression": "PASS — /herramientas: 7 maturity-* testids present, maturity-calc button clickable, maturity-result renders after calc, report-download-pdf and report-submit present.",
+    "blog_regression": "PASS — /blog shows '239' and 3 pagination testids. GET /api/articles returns 239 articles.",
+    "faqs_regression": "PASS — /preguntas-frecuentes shows '44' with 48 FAQ-related testids; /api/faqs returns 44."
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Video playback via self-hosted MP4s is confirmed working with real <video> element containing <source> type=video/mp4 and poster. WP media returns HTTP 200 with video/mp4 content-type. Blog pagination is handled client-side off /api/articles (which returns all 239)."
+}

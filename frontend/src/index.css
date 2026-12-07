@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-heading: "Hind Siliguri", sans-serif;
+    --font-body: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #1a1a1a;
+    background: #ffffff;
+}
+
+h1, h2, h3, h4, h5, .font-heading {
+    font-family: var(--font-heading);
+}
+
+::selection {
+    background: #339966;
+    color: #ffffff;
+}
+
+.rdc-prose {
+    color: #1a1a1a;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+.rdc-prose h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: #041411;
+    margin: 2rem 0 0.75rem;
+}
+.rdc-prose h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #041411;
+    margin: 1.5rem 0 0.5rem;
+}
+.rdc-prose p { margin: 0 0 1rem; }
+.rdc-prose a { color: #339966; text-decoration: underline; }
+.rdc-prose ul { margin: 0 0 1rem 1.25rem; list-style: disc; }
+.rdc-prose img { border-radius: 1rem; margin: 1.5rem 0; max-width: 100%; }
+.rdc-prose video { border-radius: 1rem; margin: 1.5rem 0; max-width: 100%; width: 100%; background: #041411; }
+.rdc-prose figure { margin: 1.5rem 0; }
+.rdc-prose .wp-block-kadence-advancedgallery,
+.rdc-prose .kt-blocks-gallery-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+.rdc-prose .wp-block-kadence-advancedgallery img,
+.rdc-prose .kt-blocks-gallery-ul img { margin: 0; height: 100%; object-fit: cover; }
+.rdc-prose .kadence-video-intrinsic, .rdc-prose figure.wp-block-kadence-advancedvideo { margin: 1.5rem 0; }
+.rdc-prose hr { border: none; border-top: 1px solid #e2e8f0; margin: 2rem 0; }
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 162 69% 5%;
+        --card: 0 0% 100%;
+        --card-foreground: 162 69% 5%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 162 69% 5%;
+        --primary: 152 50% 40%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 17% 98%;
+        --secondary-foreground: 162 69% 5%;
+        --muted: 210 17% 96%;
+        --muted-foreground: 0 0% 51%;
+        --accent: 152 46% 94%;
+        --accent-foreground: 152 50% 30%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 152 50% 40%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes rdc-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.rdc-fade-up { animation: rdc-fade-up 0.6s ease both; }

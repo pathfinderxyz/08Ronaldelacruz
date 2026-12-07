@@ -1,0 +1,230 @@
+{
+  "brand_identity": {
+    "name": "Ronald De la Cruz",
+    "title": "Executive Media & AI Leader | C-Level Marketing Digital",
+    "positioning": "Dual B2B (Consultoría Estratégica de Medios) y Educativo (Hub de Certificaciones Google & Recursos para Profesionales)",
+    "tone": "Ejecutivo, Autoridad C-Level, Analítico, Académico, Vanguardista e Innovador",
+    "main_portrait": "https://ronald-delacruz.pe/wp-content/uploads/2024/09/ronald-de-lla-cruz-bio-912x1024.webp"
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "heading_font": "'Hind Siliguri', sans-serif",
+    "body_font": "'Plus Jakarta Sans', 'Inter', sans-serif",
+    "mono_font": "'JetBrains Mono', monospace",
+    "rules": {
+      "headings": "Use 'Hind Siliguri' for all H1, H2, H3, H4, titles, card headers, and main navigation links. Apply tracking-tight for sizes above 28px.",
+      "body": "Use 'Plus Jakarta Sans' or 'Inter' for body paragraphs, descriptions, form labels, and table cells.",
+      "hierarchy": {
+        "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-bold font-heading text-[#041411] leading-tight",
+        "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-semibold font-heading text-[#041411] leading-snug",
+        "h3_card": "text-xl sm:text-2xl font-semibold font-heading text-[#041411]",
+        "subheading": "text-lg sm:text-xl font-medium text-[#818181]",
+        "body_text": "text-base text-[#1A1A1A] leading-relaxed",
+        "small_metadata": "text-sm text-[#818181] font-normal"
+      }
+    }
+  },
+  "colors": {
+    "background_primary": "#FFFFFF",
+    "background_secondary": "#F8F9FA",
+    "background_tertiary": "#F1F5F9",
+    "text_primary": "#041411",
+    "text_body": "#1A1A1A",
+    "text_muted": "#818181",
+    "border_light": "#E2E8F0",
+    "border_subtle": "#EEF2F6",
+    "brand_green_institutional": "#339966",
+    "brand_green_hover": "#2B8256",
+    "brand_green_light": "#EBF7F1",
+    "brand_green_border": "#A3D9BC",
+    "accent_dark_slate": "#0F172A",
+    "status": {
+      "success": "#339966",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "traffic_light_auditor": {
+      "green": {
+        "bg": "#EBF7F1",
+        "text": "#2B8256",
+        "border": "#A3D9BC"
+      },
+      "yellow": {
+        "bg": "#FEF3C7",
+        "text": "#D97706",
+        "border": "#FDE68A"
+      },
+      "red": {
+        "bg": "#FEE2E2",
+        "text": "#DC2626",
+        "border": "#FCA5A5"
+      }
+    }
+  },
+  "specialization_cards_cuadroesp": {
+    "class_name": "cuadroesp",
+    "styles": "bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#339966]/40 flex flex-col justify-between group relative overflow-hidden",
+    "accent_top_bar": "h-1 w-0 group-hover:w-full bg-[#339966] transition-all duration-500 absolute top-0 left-0"
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "card_subtle": "shadow-[0_2px_10px_rgba(0,0,0,0.04)]",
+      "card_hover": "shadow-[0_12px_24px_rgba(4,20,17,0.08)]",
+      "modal": "shadow-[0_20px_50px_rgba(0,0,0,0.15)]",
+      "green_glow": "shadow-[0_4px_14px_rgba(51,153,102,0.25)]"
+    },
+    "gradients": {
+      "light_hero_bg": "bg-gradient-to-b from-white via-[#F8F9FA] to-white",
+      "green_badge_gradient": "bg-gradient-to-r from-[#339966] to-[#2B8256]",
+      "soft_green_card": "bg-gradient-to-br from-[#EBF7F1] to-white"
+    },
+    "glassmorphism": {
+      "header_nav": "bg-white/90 backdrop-blur-md border-b border-[#E2E8F0] z-50 sticky top-0"
+    }
+  },
+  "pillars_of_authority": [
+    {
+      "id": "emprendedor-ejecutivo",
+      "title": "Emprendedor & Ejecutivo C-Level",
+      "description": "Liderazgo estratégico de medios digitales y aceleración de crecimiento con visión de negocio B2B.",
+      "badge": "Liderazgo B2B",
+      "icon": "Briefcase"
+    },
+    {
+      "id": "academico",
+      "title": "Académico & Investigador",
+      "description": "Especialista en atribución multicanal, arquitecturas de datos GA4 e integración de Inteligencia Artificial.",
+      "badge": "Google Certified",
+      "icon": "GraduationCap"
+    },
+    {
+      "id": "catedratico",
+      "title": "Catedrático Universitario",
+      "description": "Formador de más de 400 profesionales en postgrados y maestrías de marketing digital y analítica.",
+      "badge": "+400 Alumnos",
+      "icon": "BookOpen"
+    },
+    {
+      "id": "speaker",
+      "title": "Speaker Internacional",
+      "description": "Conferencista en eventos de tecnología, tendencias de medios y transformación digital de alto impacto.",
+      "badge": "Conferencista",
+      "icon": "Mic"
+    }
+  ],
+  "specializations": [
+    {
+      "id": "google-ads",
+      "title": "Google Ads & Bidding Strategies",
+      "description": "Optimización de campañas con Smart Bidding, PMax, búsqueda avanzada y atribución con IA.",
+      "metrics": "+150% ROAS Promedio"
+    },
+    {
+      "id": "ga4-analytics",
+      "title": "Google Analytics 4 & BigQuery",
+      "description": "Implementación de medición basada en eventos, modelado de conversiones y BigQuery export.",
+      "metrics": "Medición 100% cookieless"
+    },
+    {
+      "id": "b2b-media-strategy",
+      "title": "Estrategia de Medios B2B",
+      "description": "Modelos de inversión publicitaria multi-canal orientados a pipeline de ventas y ROI cuantificable.",
+      "metrics": "Eficiencia en CPL/CPA"
+    },
+    {
+      "id": "ai-marketing",
+      "title": "IA Aplicada a Marketing & Medios",
+      "description": "Automatización de workflows con GenAI, modelos predictivos de churn y personalización a escala.",
+      "metrics": "Productividad +40%"
+    },
+    {
+      "id": "growth-performance",
+      "title": "Growth Marketing & Performance",
+      "description": "Alineación de adquisición, retención y monetización mediante experimentos científicos de marketing.",
+      "metrics": "Optimización CRO continua"
+    },
+    {
+      "id": "digital-transformation",
+      "title": "Transformación Digital Executiva",
+      "description": "Consultoría C-Level para la modernización tecnológica y cultura de datos en equipos de marketing.",
+      "metrics": "Roadmap Estratégico 360°"
+    }
+  ],
+  "certifications_hub": {
+    "stats": {
+      "certifications_issued": "+150",
+      "students_trained": "+400",
+      "modules_available": "8"
+    },
+    "modules": [
+      "Google Ads Search Certification",
+      "Google Ads Display & Video 360",
+      "Google Analytics 4 Individual Qualification",
+      "Google Ads Measurement Certification",
+      "Google Shopping Ads Certification",
+      "Google Ads Apps Certification",
+      "GA4 BigQuery & Advanced Tracking",
+      "AI-Powered Performance Max Masterclass"
+    ],
+    "guide_view_specs": {
+      "questions_per_guide": 4,
+      "correct_answer_style": "bg-[#EBF7F1] border-[#A3D9BC] text-[#2B8256] font-semibold p-4 rounded-xl flex items-center justify-between",
+      "correct_icon": "CheckCircle2 in #339966"
+    }
+  },
+  "micro_saas_suite": {
+    "tools": [
+      {
+        "id": "madurez-digital",
+        "name": "Calculadora de Madurez Digital",
+        "description": "Evalúa el nivel tecnológico, analítica e IA de tu departamento de marketing.",
+        "type": "radar_and_score"
+      },
+      {
+        "id": "auditor-metricas",
+        "name": "Auditor de Métricas de Campaña",
+        "description": "Diagnóstico rápido de CTR, CPA, ROAS y CVR con semáforo de salud verde/amarillo/rojo.",
+        "type": "traffic_light"
+      },
+      {
+        "id": "simulador-roi",
+        "name": "Simulador de Mix de Medios y ROI",
+        "description": "Proyecta ingresos y conversiones ajustando la distribución de presupuesto publicitario.",
+        "type": "interactive_slider_chart"
+      },
+      {
+        "id": "readiness-ia",
+        "name": "Diagnóstico de Readiness de IA",
+        "description": "Medición del grado de preparación de datos, talento y herramientas para adoptar IA.",
+        "type": "progress_bar_evaluation"
+      }
+    ]
+  },
+  "smart_lead_engine": {
+    "description": "Modal inteligente de captura y perfilado para desbloquear certificaciones y reportes ejecutivos.",
+    "simulador_examen": {
+      "timed": true,
+      "timer_duration_minutes": 15,
+      "features": "Temporizador dinámico, barra de progreso, feedback inmediato de respuestas, certificado virtual descargable."
+    }
+  },
+  "blog_and_content": {
+    "tldr_block_style": "bg-[#EBF7F1] border-l-4 border-[#339966] p-6 rounded-r-xl my-6 shadow-sm",
+    "eeat_author_card_style": "bg-white border border-[#E2E8F0] p-6 rounded-2xl flex items-center gap-4 my-8 shadow-sm"
+  },
+  "image_urls": {
+    "ronald_portrait": "https://ronald-delacruz.pe/wp-content/uploads/2024/09/ronald-de-lla-cruz-bio-912x1024.webp",
+    "speaker_conference": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NxX&q=85",
+    "speaker_stage": "https://images.unsplash.com/photo-1544531586-fde5298cdd40?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NxX&q=85",
+    "analytics_dashboard": "https://images.pexels.com/photos/97080/pexels-photo-97080.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "analytics_tablet": "https://images.pexels.com/photos/10020092/pexels-photo-10020092.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "general_ui_ux_rules": [
+    "EVERY interactive element (buttons, links, form inputs, tabs, checkboxes, cards, dialog triggers) MUST include a readable, kebab-case data-testid attribute. Example: data-testid='hero-b2b-cta-button'.",
+    "Header navigation MUST have a semi-solid / glassmorphic background (bg-white/95 backdrop-blur-md) to ensure high legibility over content.",
+    "Institutional green #339966 MUST be used for positive state highlights, correct exam answers, badges, and primary action buttons.",
+    "Typography: Use 'Hind Siliguri' for headers/navigation and 'Plus Jakarta Sans' for body text.",
+    "All cards must have clean hover micro-interactions, explicit padding (p-6/p-8), and subtle border transitions."
+  ]
+}

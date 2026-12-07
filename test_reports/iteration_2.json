@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 2 testing of Ronald De la Cruz platform (live WordPress ingestion). Backend: 31/31 pytest tests pass — /api/articles returns 239 real articles (no designplay.art, no Lorem ipsum), /api/videos returns exactly 7 with real ron*.jpg thumbnails and the 7 expected categories, /api/faqs returns 44 real FAQs, ebooks point to /2025/05/ RDC-Ebook-{Google,Meta}-Ads PDFs, sitemap.xml has 263 <loc> entries, llms-full.txt includes all 44 FAQ questions, robots.txt whitelists Googlebot/OAI-SearchBot/PerplexityBot/ClaudeBot. Admin auth + leads export + webhook test/retry + CRUD all pass. Frontend: /blog shows '239 artículos' with working pagination (blog-pagination, blog-next/blog-prev/blog-page-2) and search; article detail at root slug renders real sanitized WP content with TL;DR + author card. /portal-videos shows 7 cards all with ron*.jpg thumbnails and all 7 categories; search works. /preguntas-frecuentes shows '44 respuestas' with real questions, search filters correctly, accordion items present. /herramientas: all 4 tools (madurez-digital/auditor-metricas/simulador-roi/readiness-ia) calculate, render charts, show report-download-pdf button; report-capture-form submits successfully and shows report-sent. /certificado-de-google ebook-google and ebook-meta links point to real /2025/05/ PDFs. Smart Lead Engine regression on GA4 works: open-unlock-modal -> smart-lead-modal -> profile-option-gerente_cmo -> lead-submit-button -> 8 full questions unlocked + strategy-session-cta + start-simulator. Admin login + dashboard load fine (18 leads, breakdown by profile/event). CRITICAL BUG: Video detail page (/videos/<slug>) data-testid=video-player contains NEITHER <video> NOR <iframe> for ALL 7 videos — the sanitized content_html is just a text description (program value proposition), so users cannot play any video. VIDEO_MAP in seed.py only maps thumbnail + category and seed does not inject a <video src=MP4> element; WordPress source content for these posts doesn't contain raw <video> tags (Kadence popup links are stripped by sanitize_html).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "/api/videos (data model)", "issue": "No MP4/video_url field is populated. All 7 videos have empty youtube_id and content_html contains no <video> tag — self-hosted MP4 player cannot render. Seed VIDEO_MAP needs an mp4 URL per wp_id, and seed must either expose it as video.video_url or inject <video src=...> into content_html so VideoDetail.jsx can render a real player.", "priority": "CRITICAL"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "VideoDetail.jsx", "issue": "When youtube_id is empty AND content_html has no <video>, the data-testid=video-player becomes just a text block (program description). Task requires a real self-hosted MP4 <video> element. Falls back silently with no playable media.", "selector": "[data-testid='video-player']", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix self-hosted MP4 video playback: either (a) extend VIDEO_MAP in /app/backend/seed.py with mp4 URLs per wp_id and inject <video controls poster='...'><source src='...mp4'></video> into content_html, or (b) add a video_url field returned by /api/videos and update VideoDetail.jsx to render <video data-testid='video-player' controls poster={thumbnail}><source src={video_url} type='video/mp4'/></video>. Currently 0/7 videos are actually playable.",
+    "Consider stop-removing Kadence video blocks in sanitize_html — the kadence-video-popup-link may be the ONLY vehicle carrying the <video>/poster markup; selectively keep inner <video> elements before decomposing the anchor."
+  ],
+  "critical_code_review_comments": [
+    "seed.py sanitize_html removes all a.kadence-video-popup-link anchors; in Kadence these anchors wrap/sit alongside the actual <video> tags — removing them likely erased MP4 playback markup. Should preserve <video>/<source> children before decomposing the wrapper.",
+    "/api/videos exposes youtube_id (always '') and content_html but no explicit video_url, forcing the frontend to parse HTML. Expose video_url + poster explicitly in the Video model.",
+    "FAQ page uses accordion items without a data-testid=faq-item-* attribute — testing automation has to rely on text selectors. Minor DX improvement.",
+    "Blog category filter does not expose a data-testid (e.g. blog-category-filter); search uses an unlabeled input. Add data-testid for stability.",
+    "server.py growing beyond 600 lines, as noted in iteration 1 — still unaddressed; consider splitting admin + SEO routers.",
+    "webhook_logs still unbounded (26 fallidos already) — add TTL / capped collection."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (31/31)", "frontend": "90% (video playback broken; all other critical flows pass)"},
+  "test_credentials": "admin: ronald.delacruz.cachay@gmail.com / RonaldDLC2025!",
+  "seed_data_creation": "A few TEST_ leads (TEST_SLE_User, TEST_UIReport, TEST_Contact, TEST_SaaS, TEST_News) created via public endpoints during tests, as in iteration 1. Non-impacting (n8n webhook URL empty by design, so dispatch logs stay 'no configurada').",
+  "retest_needed": true,
+  "main_agent_can_self_test": false,
+  "context_for_next_testing_agent": "Backend regression suite at /app/backend/tests/backend_test.py already covers iteration-2 counts (239 articles, 7 videos w/ categories + thumbnails, 44 FAQs, ~263 sitemap <loc>, 44 FAQs in llms-full.txt, /2025/05/ ebook PDFs). After main agent fixes video playback, re-run pytest then re-check VideoDetail: [data-testid='video-player'] must contain a <video> with a valid MP4 <source src ending in .mp4> and poster matching the ron*.jpg thumbnail. Known seeded slugs: article especialista-publicidad-online-principales-aplicaciones-ia, cert certificacion-en-ga4, video marketing-digital-i-universidad-de-lima-i-ronalddelacruz. Smart-lead modal name input has NO data-testid — use placeholder 'Tu nombre' selector.",
+  "rca_of_the_issue": "All 7 /api/videos documents return content_html that is only the WP post's text body (program description); the Kadence video block was built from an <a class='kadence-video-popup-link'> wrapper that seed.py's sanitize_html decomposes outright. VIDEO_MAP only carries thumbnail + category — no mp4 URL — so even if the wrapper were kept, there is no fallback source. Net result: /api/videos has thumbnails but zero playable media. Fix: extend VIDEO_MAP with mp4 URLs (e.g. https://ronald-delacruz.pe/wp-content/uploads/2025/03/<name>.mp4), add video_url to the Video model, and either (a) inject <video controls poster=thumbnail><source src=video_url type='video/mp4'></video> inside content_html during seed, or (b) have VideoDetail.jsx render the <video> directly from the new field. Reproduction: curl $BACKEND/api/videos/marketing-digital-i-universidad-de-lima-i-ronalddelacruz | jq .video.content_html — no <video> substring."
+}
